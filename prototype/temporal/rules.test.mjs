@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {shift,gravity,wave,normalize} from './rules.mjs';
+const actor={era:'present',position:[1,2,3],up:[0,1,0],health:70,ammo:12};
+test('shift preserves resources and position',()=>{const r=shift(actor,'future',()=>true);assert.deepEqual(r.state,{...actor,era:'future'});assert.equal(actor.era,'present')});
+test('blocked shift is atomic',()=>assert.equal(shift(actor,'past',()=>false).state,actor));
+test('anchor blocks shift',()=>assert.equal(shift({...actor,anchored:true},'past',()=>true).reason,'anchored'));
+test('invalid era rejected',()=>assert.equal(shift(actor,'other',()=>true).ok,false));
+test('wall and ceiling orientation',()=>{const wall=gravity(actor,[2,0,0],()=>true);assert.deepEqual(wall.state.up,[1,0,0]);assert.deepEqual(gravity(wall.state,[0,-1,0],()=>true).state.up,[0,-1,0])});
+test('invalid vector rejected',()=>assert.throws(()=>normalize([0,0,0])));
+test('blocked gravity preserves state',()=>assert.equal(gravity(actor,[1,0,0],()=>false).state,actor));
+test('wave atomic on occupied sector',()=>{const w={a:'past',b:'present'};assert.equal(wave(w,{a:'future',b:'past'},[{sector:'b'}],()=>false).world,w)});
+test('wave changes only selected sectors',()=>assert.deepEqual(wave({a:'past',b:'present'},{a:'future'},[],()=>true).world,{a:'future',b:'present'}));
+test('unknown sector rejected',()=>assert.equal(wave({a:'past'},{b:'future'},[],()=>true).ok,false));
