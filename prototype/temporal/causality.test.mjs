@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {applyEvent} from './causality.mjs';
+const world={events:[],objects:{lift:{states:{past:'off',present:'off',future:'off'}},core:{anchored:true,states:{past:'on',present:'on',future:'on'}}}};
+const event={id:'repair',era:'present',object:'lift',value:'on'};
+test('propagation only forward',()=>assert.deepEqual(applyEvent(world,event).world.objects.lift.states,{past:'off',present:'on',future:'on'}));
+test('event idempotence',()=>{const w=applyEvent(world,event).world;assert.equal(applyEvent(w,event).world,w)});
+test('anchored object immutable',()=>assert.equal(applyEvent(world,{...event,object:'core'}).world,world));
+test('unknown object rejected',()=>assert.equal(applyEvent(world,{...event,object:'missing'}).ok,false));
+test('input unchanged',()=>{applyEvent(world,event);assert.equal(world.objects.lift.states.future,'off')});
