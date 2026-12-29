@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {advance} from './bounty.mjs';
+const offered={status:'offered',target:'fugitive-1',prize:500};
+const tracking=advance(offered,{type:'accept'}).contract;
+const a={type:'evidence',id:'a',kind:'anchor',subject:'fugitive-1'};
+const b={type:'evidence',id:'b',kind:'witness',subject:'fugitive-1'};
+const verified=advance(advance(tracking,a).contract,b).contract;
+const capture={type:'capture',subject:'fugitive-1',restrained:true};
+test('accept contract',()=>assert.equal(tracking.status,'tracking'));
+test('reject duplicate proof',()=>assert.equal(advance(advance(tracking,a).contract,a).ok,false));
+test('reject unverified capture',()=>assert.equal(advance(tracking,capture).ok,false));
+test('reject wrong double',()=>assert.equal(advance(verified,{...capture,subject:'double'}).ok,false));
+test('require restraint',()=>assert.equal(advance(verified,{...capture,restrained:false}).ok,false));
+test('capture and extract once',()=>{const c=advance(verified,capture).contract;const x=advance(c,{type:'extract',subject:'fugitive-1',atAnchor:true});assert.equal(x.contract.reward,500);assert.equal(advance(x.contract,{type:'extract',subject:'fugitive-1',atAnchor:true}).ok,false)});
