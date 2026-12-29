@@ -21,3 +21,13 @@ FPS de science-fiction : les humains du futur affrontent une civilisation extrat
 La version documentaire **1.0 du 13 décembre 2026** définit le jeu à construire. Les valeurs d'équilibrage sont des points de départ à tester. Ce dépôt ne contient pas encore de build jouable vérifié ; les objectifs de production ne constituent pas une annonce de fonctionnalités implémentées.
 
 La première réalisation vise **City en 4 contre 4, avec deux époques et un parcours de gravité complet**. Le jeu complet vise des affrontements **12 contre 12**, trois époques, les cartes City et Mothership et un arsenal déployé par étapes.
+
+## Extension TEMPO V2 — 29 décembre 2026
+
+- [Vision et lore](docs/conception/EXTENSION_CHASSE_TEMPO_V2.md)
+- [Systèmes temporels et gravitationnels](docs/conception/CHRONOSHIFT_GRAVISHIFT_CHRONOWAVE_V2.md)
+- [Campagne 24 chapitres](docs/conception/CAMPAGNE_24_CHAPITRES_V2.md)
+- [Atlas 30 cartes](docs/conception/ATLAS_30_CARTES_V2.md)
+- [Catalogue 100 contrats](docs/conception/CATALOGUE_100_CONTRATS_V2.md)
+
+Extension documentaire : la vision solo/co-op complète le FPS historique, sans remplacer ses règles compétitives. Les catalogues sont des ébauches, pas des niveaux jouables.
