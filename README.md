@@ -34,3 +34,7 @@ Extension documentaire : la vision solo/co-op complète le FPS historique, sans 
 
 - [Vertical slice The Falling Tower](docs/conception/VERTICAL_SLICE_FALLING_TOWER.md)
 - [Arsenal pilote V2](docs/conception/ARSENAL_PILOTE_V2.md)
+
+- [IA, Nemesis et criminalité](docs/conception/IA_NEMESIS_CRIMINALITE_V2.md)
+- [Boss et bestiaire](docs/conception/BOSS_BESTIAIRE_V2.md)
+- [Direction artistique, UI et audio](docs/conception/DA_UI_AUDIO_V2.md)
