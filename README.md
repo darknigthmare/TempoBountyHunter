@@ -31,3 +31,6 @@ La première réalisation vise **City en 4 contre 4, avec deux époques et un pa
 - [Catalogue 100 contrats](docs/conception/CATALOGUE_100_CONTRATS_V2.md)
 
 Extension documentaire : la vision solo/co-op complète le FPS historique, sans remplacer ses règles compétitives. Les catalogues sont des ébauches, pas des niveaux jouables.
+
+- [Vertical slice The Falling Tower](docs/conception/VERTICAL_SLICE_FALLING_TOWER.md)
+- [Arsenal pilote V2](docs/conception/ARSENAL_PILOTE_V2.md)
