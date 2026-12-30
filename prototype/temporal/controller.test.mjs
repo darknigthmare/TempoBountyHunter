@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {AXES,DT,LIMIT,RADIUS,HALF_SEGMENT,box,createController,changeRail,tick,fits,dot,norm,look} from './controller.mjs';
+const edge=LIMIT-RADIUS-HALF_SEGMENT;
+const corner=(up=[0,1,0],position=[edge,-edge,0])=>({...createController(),up,position});
+const run=(s,input={},boxes=[],n=120)=>{for(let i=0;i<n;i++)s=tick(s,input,boxes,DT);return s;};
+test('capsule envelope changes with orientation',()=>{assert.equal(fits([5.4,0,0],[0,1,0]),true);assert.equal(fits([5.4,0,0],[1,0,0]),false)});
+test('wall collision uses full body envelope',()=>{assert.equal(fits([0,0,0],[0,1,0],[box([0,.7,0],[.2,.2,.2])]),false)});
+test('gravity on all six faces',()=>{for(const up of AXES){const s=run({...createController(),position:[0,0,0],up,forward:Math.abs(up[2])>.5?[1,0,0]:[0,0,-1],grounded:false}, {}, [], 300);assert.ok(Math.abs(dot(s.position,up)+edge)<.15);assert.ok(s.grounded);}});
+test('reject rail switch away from corner',()=>assert.equal(changeRail(createController(),[]).ok,false));
+test('reject rail switch airborne',()=>assert.equal(changeRail({...corner(),grounded:false},[]).ok,false));
+test('smooth quarter-turn floor to wall',()=>{const r=changeRail(corner(),[],[-1,0,0]);assert.ok(r.ok);const mid=run(r.state,{},[],29);assert.ok(mid.up[0]<-.5&&mid.up[1]>.5);const end=run(mid,{},[],40);assert.deepEqual(end.up,[-1,0,0]);assert.equal(end.turn,null);assert.ok(Math.abs(dot(end.up,end.forward))<1e-8);});
+test('wall to ceiling after traversal',()=>{const r=changeRail(corner([-1,0,0],[edge,edge,0]),[],[0,-1,0]);assert.ok(r.ok);assert.deepEqual(run(r.state,{},[],70).up,[0,-1,0]);});
+test('reject blocked rotated envelope',()=>{const r=changeRail(corner(),[box([edge-.7,-edge+.7,0],[.2,.2,.2])],[-1,0,0]);assert.equal(r.ok,false)});
+test('movement stays inside chamber',()=>{const s=run(createController(),{forward:1,sprint:true},[],900);assert.ok(s.position[2]>=-LIMIT+RADIUS);assert.ok(fits(s.position,s.up));});
+test('collision blocks sprint through obstacle',()=>{const b=[box([-3,-4.8,0],[2,2,.5])];const s=run(createController(),{forward:1,sprint:true},b,250);assert.ok(s.position[2]>.5);});
+test('jump and land',()=>{const s=createController(),j=tick(s,{jump:true},[]);assert.ok(j.position[1]>s.position[1]);assert.ok(!j.grounded);assert.ok(run(j,{},[],250).grounded);});
+test('yaw preserves tangent and unit length',()=>{const s=look(createController(),1.7);assert.ok(Math.abs(dot(s.up,s.forward))<1e-9);assert.ok(Math.abs(norm(s.forward)-1)<1e-9)});
