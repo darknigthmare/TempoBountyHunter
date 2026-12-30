@@ -38,3 +38,11 @@ Extension documentaire : la vision solo/co-op complète le FPS historique, sans 
 - [IA, Nemesis et criminalité](docs/conception/IA_NEMESIS_CRIMINALITE_V2.md)
 - [Boss et bestiaire](docs/conception/BOSS_BESTIAIRE_V2.md)
 - [Direction artistique, UI et audio](docs/conception/DA_UI_AUDIO_V2.md)
+
+## Prototypes jouables et validation
+
+- [Gravity Lab 3.1](prototype/gravity-lab/README.md) : preuve de concept WebGL, trois époques, six faces gravitationnelles et boucle de chasse simplifiée.
+- [Laboratoire raycasting historique](prototype/lab/index.html) : prototype graphique intermédiaire conservé.
+- [Règles et tests](prototype/temporal/README_INTEGRATION.md) : `node --test prototype/temporal/*.test.mjs`.
+
+Le laboratoire 3D est une preuve de concept web, non une version AAA complète. Il ne valide pas encore le jeu multijoueur, les combats ou la performance native.
